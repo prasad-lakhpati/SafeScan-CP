@@ -1,0 +1,45 @@
+# Compiled binaries & build outputs
+*.class
+*.jar
+*.war
+*.ear
+*.apk
+*.aab
+*.ap_
+*.dex
+build/
+out/
+bin/
+target/
+.gradle/
+
+# IDE & OS
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db
+local.properties
+
+# Android generated / captures
+android-app/**/build/
+android-app/.gradle/
+android-app/captures/
+*.jks
+*.keystore
+
+# Backend generated
+backend/build/
+backend/.gradle/
+backend/logs/
+
+# Secrets & Environment files
+.env
+.env.*
+!.env.example
+application-local.yml
+application-secrets.yml
+*.pem
+*.key

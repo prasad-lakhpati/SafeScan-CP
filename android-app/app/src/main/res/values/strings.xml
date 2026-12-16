@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeScan</string>
+    <string name="tagline">Verify Before You Pay</string>
+    <string name="safety_disclaimer">SafeScan provides fraud awareness and risk indicators only and does not guarantee transaction safety. Always verify the receiver independently before paying.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_reported">Reported</string>
+    <string name="nav_profile">Profile</string>
+</resources>

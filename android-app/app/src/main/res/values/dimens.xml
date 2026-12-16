@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_1">8dp</dimen>
+    <dimen name="space_2">16dp</dimen>
+    <dimen name="space_3">24dp</dimen>
+    <dimen name="space_4">32dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="control_radius">14dp</dimen>
+    <dimen name="min_tap_target">48dp</dimen>
+    <dimen name="screen_padding_horizontal">20dp</dimen>
+</resources>

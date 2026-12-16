@@ -1,0 +1,17 @@
+package com.safescan.backend.enums;
+
+public enum ActivityType {
+    REGISTER,
+    OTP_VERIFIED,
+    LOGIN,
+    LOGOUT,
+    PASSWORD_CHANGED,
+    PASSWORD_RESET,
+    PROFILE_UPDATED,
+    QR_SCAN,
+    MANUAL_SEARCH,
+    REPORT_SUBMITTED,
+    SAVED_ACCOUNT_ADDED,
+    SAVED_ACCOUNT_UPDATED,
+    SAVED_ACCOUNT_DELETED
+}

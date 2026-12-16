@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Midnight Teal: Backgrounds & Surfaces -->
+    <color name="color_background">#0B1117</color>
+    <color name="color_surface">#121A23</color>
+    <color name="color_surface_raised">#1A2430</color>
+    <color name="color_border">#243140</color>
+    <color name="color_divider">#1E2935</color>
+
+    <!-- Brand -->
+    <color name="color_primary">#14B8A6</color>
+    <color name="color_primary_pressed">#0F9488</color>
+    <color name="color_primary_soft">#1F14B8A6</color>
+    <color name="color_on_primary">#04201C</color>
+
+    <!-- Text -->
+    <color name="color_text_primary">#E6EDF3</color>
+    <color name="color_text_secondary">#9AA7B4</color>
+    <color name="color_text_disabled">#5B6876</color>
+
+    <!-- Status (strictly semantic) -->
+    <color name="color_safe">#22C55E</color>
+    <color name="color_safe_bg">#1F22C55E</color>
+    <color name="color_warning">#F59E0B</color>
+    <color name="color_warning_bg">#1FF59E0B</color>
+    <color name="color_danger">#EF4444</color>
+    <color name="color_danger_bg">#1FEF4444</color>
+    <color name="color_neutral">#9AA7B4</color>
+    <color name="color_neutral_bg">#1F9AA7B4</color>
+
+    <!-- Camera Overlay Scrim -->
+    <color name="color_scrim">#CC0B1117</color>
+
+    <!-- Legacy Color Aliases -->
+    <color name="purple_accent">@color/color_primary</color>
+    <color name="purple_accent_soft">@color/color_primary_soft</color>
+    <color name="risk_dangerous">@color/color_danger</color>
+    <color name="surface_card">@color/color_surface</color>
+    <color name="border_subtle">@color/color_border</color>
+    <color name="bg_primary">@color/color_background</color>
+    <color name="bg_secondary">@color/color_surface_raised</color>
+    <color name="header_start">@color/color_surface</color>
+    <color name="header_end">@color/color_background</color>
+    <color name="header_border">@color/color_border</color>
+    <color name="text_primary">@color/color_text_primary</color>
+    <color name="text_secondary">@color/color_text_secondary</color>
+    <color name="scrim_dark">@color/color_scrim</color>
+    <color name="on_primary">@color/color_on_primary</color>
+    <color name="text_muted">@color/color_text_disabled</color>
+    <color name="risk_suspicious">@color/color_warning</color>
+    <color name="risk_safe">@color/color_safe</color>
+    <color name="risk_safe_bg">@color/color_safe_bg</color>
+    <color name="risk_suspicious_bg">@color/color_warning_bg</color>
+    <color name="risk_dangerous_bg">@color/color_danger_bg</color>
+    <color name="risk_neutral">@color/color_neutral</color>
+    <color name="risk_neutral_bg">@color/color_neutral_bg</color>
+</resources>

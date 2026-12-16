@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Outer geometric shield with indigo-to-cyan gradient -->
+    <path android:pathData="M32,4 L54,12.5 L54,30 C54,44.5 44.5,55.5 32,60 C19.5,55.5 10,44.5 10,30 L10,12.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="60"
+                android:startX="10"
+                android:startY="4"
+                android:type="linear">
+                <item
+                    android:color="#5B46F6"
+                    android:offset="0" />
+                <item
+                    android:color="#0EA5E9"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner subtle shield highlight -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,7.5 L50.5,14.8 L50.5,30 C50.5,42.5 42.3,52.2 32,56.2 C21.7,52.2 13.5,42.5 13.5,30 L13.5,14.8 Z"
+        android:strokeColor="#40FFFFFF"
+        android:strokeWidth="1.5" />
+    <!-- QR Corner Reticle Brackets + Verification Check -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,25 V21 H25 M39,21 H43 V25 M21,37 V41 H25 M39,41 H43 V37"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M25.5,31.5 L30,36 L39,26.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3" />
+</vector>
