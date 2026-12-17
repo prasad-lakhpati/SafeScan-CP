@@ -24,5 +24,9 @@ safescan:
     max-attempts: 5
     resend-cooldown-seconds: 0
     dev-log-otp: true
+  twilio:
+    account-sid: 
+    auth-token: 
+    from-number: 
   ml:
     enabled: false

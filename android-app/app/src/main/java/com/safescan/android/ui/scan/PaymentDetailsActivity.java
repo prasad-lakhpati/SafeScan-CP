@@ -33,12 +33,14 @@ public class PaymentDetailsActivity extends AppCompatActivity {
     private ReceiverProfile currentReceiver;
     private BigDecimal currentAmount;
     private String currentCurrency = "INR";
+    private com.safescan.android.ml.LocalRiskAssessmentEngine mlEngine;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_payment_details);
 
+        mlEngine = new com.safescan.android.ml.LocalRiskAssessmentEngine(this);
         repository = new SafeScanRepository(this);
         tvReceiverName = findViewById(R.id.tvReceiverName);
         tvUpiId = findViewById(R.id.tvUpiId);
@@ -112,6 +114,11 @@ public class PaymentDetailsActivity extends AppCompatActivity {
 
         tvReportCount.setText("Community Reports: " + receiver.totalReports);
 
+        // Apply offline ML risk prediction if risk is unknown/not assessed by backend
+        if (receiver.riskAssessment == null || "NOT_ASSESSED".equals(receiver.riskAssessment.riskStatus) || "UNKNOWN".equals(receiver.riskAssessment.riskStatus)) {
+            receiver.riskAssessment = mlEngine.evaluateRisk(receiver);
+        }
+
         RiskAssessment ra = receiver.riskAssessment;
         String riskStatus = ra != null && ra.riskStatus != null ? ra.riskStatus : "NOT_ASSESSED";
         RiskUiHelper.applyRiskBadge(this, tvRiskStatus, riskStatus);
@@ -178,5 +185,13 @@ public class PaymentDetailsActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mlEngine != null) {
+            mlEngine.close();
+        }
     }
 }

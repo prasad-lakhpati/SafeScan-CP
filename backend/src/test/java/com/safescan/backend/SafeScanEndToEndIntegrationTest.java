@@ -25,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import com.safescan.backend.entity.User;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -52,7 +54,8 @@ class SafeScanEndToEndIntegrationTest {
         private final Map<String, String> lastOtpByTarget = new ConcurrentHashMap<>();
 
         @Override
-        public void sendOtp(String target, String otpCode, OtpChannel channel, OtpPurpose purpose) {
+        public void sendOtp(User user, String otpCode, OtpChannel channel, OtpPurpose purpose) {
+            String target = channel == OtpChannel.EMAIL ? user.getEmail() : user.getMobileNumber();
             lastOtpByTarget.put(target.toLowerCase(), otpCode);
         }
 

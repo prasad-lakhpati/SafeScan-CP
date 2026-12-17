@@ -55,6 +55,12 @@ public final class UpiNormalizer {
         if (!MOBILE_DIGITS_PATTERN.matcher(cleaned).matches()) {
             throw new BadRequestException("INVALID_MOBILE", "Invalid mobile number format");
         }
+        
+        // Ensure E.164 format for India (+91) if a 10-digit number is provided without country code
+        if (cleaned.length() == 10 && !cleaned.startsWith("+")) {
+            cleaned = "+91" + cleaned;
+        }
+        
         return cleaned;
     }
 

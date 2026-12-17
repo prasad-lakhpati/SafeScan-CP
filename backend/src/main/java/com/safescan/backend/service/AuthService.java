@@ -70,7 +70,7 @@ public class AuthService {
                 .build();
         user = userRepository.save(user);
 
-        issueOtp(user, OtpPurpose.REGISTRATION, OtpChannel.EMAIL, user.getEmail());
+        issueOtp(user, OtpPurpose.REGISTRATION, OtpChannel.SMS);
         activityService.recordActivity(user, ActivityType.REGISTER, "Account registered", Map.of("email", user.getEmail()));
 
         return RegisterResponse.builder()
@@ -124,7 +124,8 @@ public class AuthService {
                     }
                 });
 
-        issueOtp(user, purpose, OtpChannel.EMAIL, user.getEmail());
+        OtpChannel preferredChannel = request.getIdentifier().contains("@") ? OtpChannel.EMAIL : OtpChannel.SMS;
+        issueOtp(user, purpose, preferredChannel);
     }
 
     @Transactional
@@ -238,7 +239,8 @@ public class AuthService {
                     }
                 });
 
-        issueOtp(user, OtpPurpose.PASSWORD_RESET, OtpChannel.EMAIL, user.getEmail());
+        OtpChannel preferredChannel = request.getIdentifier().contains("@") ? OtpChannel.EMAIL : OtpChannel.SMS;
+        issueOtp(user, OtpPurpose.PASSWORD_RESET, preferredChannel);
     }
 
     @Transactional
@@ -287,7 +289,7 @@ public class AuthService {
                 .build();
     }
 
-    private void issueOtp(User user, OtpPurpose purpose, OtpChannel channel, String target) {
+    private void issueOtp(User user, OtpPurpose purpose, OtpChannel channel) {
         // Invalidate any prior unconsumed OTP for this user & purpose
         otpRepository.findTopByUserIdAndPurposeAndConsumedAtIsNullOrderByCreatedAtDesc(user.getId(), purpose)
                 .ifPresent(prev -> {
@@ -297,6 +299,8 @@ public class AuthService {
 
         String code = String.format("%06d", secureRandom.nextInt(1_000_000));
         Instant now = Instant.now();
+        String target = channel == OtpChannel.EMAIL ? user.getEmail() : user.getMobileNumber();
+
         OtpVerification otp = OtpVerification.builder()
                 .user(user)
                 .purpose(purpose)
@@ -310,7 +314,7 @@ public class AuthService {
                 .build();
         otpRepository.save(otp);
 
-        otpProvider.sendOtp(target, code, channel, purpose);
+        otpProvider.sendOtp(user, code, channel, purpose);
     }
 
     private OtpVerification validateAndConsumeOtp(User user, OtpPurpose purpose, String rawOtp) {

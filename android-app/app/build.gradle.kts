@@ -20,7 +20,7 @@ android {
         buildConfigField(
             "String",
             "API_BASE_URL",
-            "\"http://10.0.2.2:8081/api/v1/\""
+            "\"http://192.168.0.105:8081/api/v1/\""
         )
     }
 

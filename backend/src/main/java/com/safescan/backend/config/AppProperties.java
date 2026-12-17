@@ -16,6 +16,15 @@ public class AppProperties {
     private Security security = new Security();
     private Otp otp = new Otp();
     private Ml ml = new Ml();
+    private Twilio twilio = new Twilio();
+
+    @Getter
+    @Setter
+    public static class Twilio {
+        private String accountSid;
+        private String authToken;
+        private String fromNumber;
+    }
 
     @Getter
     @Setter
