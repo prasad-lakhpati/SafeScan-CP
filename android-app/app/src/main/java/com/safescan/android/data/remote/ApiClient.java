@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.Authenticator;
+import okhttp3.ConnectionPool;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -119,13 +120,16 @@ public class ApiClient {
         };
 
         // Separate client for refresh requests.
+        ConnectionPool connectionPool = new ConnectionPool(5, 30, TimeUnit.SECONDS);
+
         OkHttpClient refreshClient =
                 new OkHttpClient.Builder()
                         .connectTimeout(10, TimeUnit.SECONDS)
                         .readTimeout(20, TimeUnit.SECONDS)
                         .writeTimeout(20, TimeUnit.SECONDS)
                         .callTimeout(30, TimeUnit.SECONDS)
-                        .retryOnConnectionFailure(false)
+                        .connectionPool(connectionPool)
+                        .retryOnConnectionFailure(true)
                         .addInterceptor(networkDiagnosticInterceptor)
                         .addInterceptor(loggingInterceptor)
                         .build();
@@ -149,7 +153,8 @@ public class ApiClient {
                         .readTimeout(25, TimeUnit.SECONDS)
                         .writeTimeout(25, TimeUnit.SECONDS)
                         .callTimeout(40, TimeUnit.SECONDS)
-                        .retryOnConnectionFailure(false)
+                        .connectionPool(connectionPool)
+                        .retryOnConnectionFailure(true)
 
                         // Attach JWT only to protected API endpoints.
                         .addInterceptor(chain -> {

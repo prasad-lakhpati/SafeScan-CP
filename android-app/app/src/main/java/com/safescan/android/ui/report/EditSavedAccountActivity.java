@@ -2,9 +2,7 @@ package com.safescan.android.ui.report;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -14,13 +12,18 @@ import com.safescan.android.data.model.ApiModels.ReportedAccountItem;
 import com.safescan.android.data.model.ApiModels.UpdateReportedAccountRequest;
 import com.safescan.android.data.repository.Resource;
 import com.safescan.android.data.repository.SafeScanRepository;
+import com.safescan.android.ui.widget.ModuleLoaderView;
+import com.safescan.android.ui.widget.QrFrameView;
+import com.safescan.android.ui.widget.ToastHelper;
+import com.safescan.android.util.UiMotion;
 
 public class EditSavedAccountActivity extends AppCompatActivity {
 
     public static final String EXTRA_ACCOUNT = "extra_account";
 
     private TextInputEditText etNickname, etNotes;
-    private ProgressBar progressBar;
+    private ModuleLoaderView progressBar;
+    private QrFrameView qrCard;
     private ReportedAccountItem account;
     private SafeScanRepository repository;
 
@@ -28,6 +31,7 @@ public class EditSavedAccountActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_saved_account);
+        UiMotion.applyEdgeToEdge(this, findViewById(R.id.editSavedRoot));
 
         account = (ReportedAccountItem) getIntent().getSerializableExtra(EXTRA_ACCOUNT);
         if (account == null) {
@@ -36,11 +40,13 @@ public class EditSavedAccountActivity extends AppCompatActivity {
         }
 
         repository = new SafeScanRepository(this);
+        qrCard = findViewById(R.id.qrCard);
         TextView tvUpiId = findViewById(R.id.tvUpiId);
         etNickname = findViewById(R.id.etNickname);
         etNotes = findViewById(R.id.etNotes);
         progressBar = findViewById(R.id.progressBar);
 
+        qrCard.playMount();
         tvUpiId.setText(account.upiId);
         etNickname.setText(account.nickname);
         etNotes.setText(account.notes);
@@ -59,11 +65,12 @@ public class EditSavedAccountActivity extends AppCompatActivity {
                         progressBar.setVisibility(View.VISIBLE);
                     } else if (res.status == Resource.Status.SUCCESS) {
                         progressBar.setVisibility(View.GONE);
-                        Toast.makeText(this, "Saved account updated", Toast.LENGTH_SHORT).show();
+                        ToastHelper.show(this, ToastHelper.Type.SAFE, "Saved account updated");
                         finish();
                     } else {
                         progressBar.setVisibility(View.GONE);
-                        Toast.makeText(this, res.message, Toast.LENGTH_SHORT).show();
+                        UiMotion.shake(qrCard);
+                        ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
                     }
                 });
     }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="QrFrameView">
+        <attr name="qrFrameState" format="enum">
+            <enum name="idle" value="0" />
+            <enum name="scanning" value="1" />
+            <enum name="safe" value="2" />
+            <enum name="warn" value="3" />
+            <enum name="danger" value="4" />
+        </attr>
+        <attr name="qrFrameArm" format="dimension" />
+        <attr name="qrFrameInset" format="dimension" />
+        <attr name="qrFrameStroke" format="dimension" />
+        <attr name="qrFrameBreathe" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="AuroraBackgroundView">
+        <attr name="auroraTone" format="enum">
+            <enum name="neutral" value="0" />
+            <enum name="safe" value="1" />
+            <enum name="warn" value="2" />
+            <enum name="danger" value="3" />
+        </attr>
+    </declare-styleable>
+</resources>

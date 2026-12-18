@@ -1,31 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_primary"
-    android:orientation="vertical">
+    android:background="@color/bg_0">
+
+    <com.safescan.android.ui.widget.AuroraBackgroundView
+        android:id="@+id/auroraBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:auroraTone="neutral" />
 
     <FrameLayout
         android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="match_parent" />
 
+    <!-- Top status-bar scrim so scrolling content fades cleanly -->
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/border_subtle" />
+        android:layout_height="36dp"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_status_scrim" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNav"
+    <!-- Floating Glass Navigation Dock (clean 4-tab layout, zero overlap) -->
+    <FrameLayout
+        android:id="@+id/dockContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bg_secondary"
-        app:itemActiveIndicatorStyle="@null"
-        app:itemIconTint="@color/bottom_nav_item_color"
-        app:itemTextColor="@color/bottom_nav_item_color"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_nav_menu" />
+        android:layout_gravity="bottom"
+        android:paddingHorizontal="@dimen/space_2"
+        android:paddingBottom="@dimen/space_1_5">
 
-</LinearLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dock_glass"
+            android:elevation="12dp"
+            android:outlineSpotShadowColor="@color/line">
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottomNav"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="68dp"
+                android:background="@android:color/transparent"
+                android:paddingHorizontal="4dp"
+                app:elevation="0dp"
+                app:itemActiveIndicatorStyle="@null"
+                app:itemIconSize="22dp"
+                app:itemIconTint="@color/bottom_nav_item_color"
+                app:itemPaddingBottom="10dp"
+                app:itemPaddingTop="10dp"
+                app:itemTextColor="@color/bottom_nav_item_color"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/bottom_nav_menu" />
+        </FrameLayout>
+
+    </FrameLayout>
+
+</FrameLayout>

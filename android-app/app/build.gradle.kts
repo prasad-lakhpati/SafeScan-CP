@@ -20,7 +20,7 @@ android {
         buildConfigField(
             "String",
             "API_BASE_URL",
-            "\"http://192.168.0.105:8081/api/v1/\""
+            "\"http://10.185.4.123:8081/api/v1/\""
         )
     }
 
@@ -56,6 +56,9 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
+    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
 
     // ViewModel and LiveData
     implementation("androidx.lifecycle:lifecycle-viewmodel:2.8.7")

@@ -2,10 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_primary"
+    android:background="@android:color/transparent"
     android:orientation="vertical"
     android:paddingHorizontal="@dimen/screen_padding_horizontal"
-    android:paddingVertical="@dimen/space_2">
+    android:paddingTop="@dimen/space_2">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,19 +13,40 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
-            style="@style/SafeScan.Text.H2"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Reported Accounts" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SafeScan.Text.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reported Accounts" />
+
+            <TextView
+                android:id="@+id/tvCountBadge"
+                style="@style/TextAppearance.SafeScan.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_badge_pill"
+                android:backgroundTint="@color/violet_20"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="0"
+                android:textColor="@color/cyan" />
+        </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddReport"
-            style="@style/SafeScan.PrimaryButton"
+            style="@style/Widget.SafeScan.Button.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:minHeight="@dimen/min_tap_target"
+            android:minHeight="42dp"
+            android:paddingHorizontal="16dp"
             android:text="+ Report" />
     </LinearLayout>
 
@@ -34,20 +55,21 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_2"
-        android:hint="Search saved accounts by UPI ID, nickname, or notes">
+        android:hint="Search by UPI ID, nickname, or notes">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSearchSaved"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:imeOptions="actionSearch"
-            android:inputType="text" />
+            android:inputType="text"
+            android:textColor="@color/text_hi" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <ProgressBar
+    <com.safescan.android.ui.widget.ModuleLoaderView
         android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
         android:layout_gravity="center"
         android:layout_marginTop="@dimen/space_3"
         android:visibility="gone" />
@@ -60,11 +82,11 @@
         android:layout_marginTop="@dimen/space_3"
         android:background="@drawable/bg_card_surface"
         android:drawableTop="@drawable/ic_empty_state"
-        android:drawablePadding="@dimen/space_1"
-        android:drawableTint="@color/text_muted"
+        android:drawablePadding="@dimen/space_1_5"
         android:gravity="center"
         android:padding="@dimen/space_3"
-        android:text="No saved reported accounts yet."
+        android:text="No saved reported accounts yet.\nTap + Report to flag a suspicious receiver."
+        android:textColor="@color/text_mid"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -73,6 +95,8 @@
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/space_2"
         android:layout_weight="1"
-        android:layoutAnimation="@anim/layout_animation_fall_down" />
+        android:clipToPadding="false"
+        android:layoutAnimation="@anim/layout_animation_fall_down"
+        android:paddingBottom="@dimen/dock_bottom_clearance" />
 
 </LinearLayout>

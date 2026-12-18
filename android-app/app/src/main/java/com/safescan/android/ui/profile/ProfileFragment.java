@@ -6,7 +6,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,12 +21,15 @@ import com.safescan.android.ui.history.ActivityHistoryActivity;
 import com.safescan.android.ui.history.ScanHistoryActivity;
 import com.safescan.android.ui.notifications.NotificationsActivity;
 import com.safescan.android.ui.viewmodel.ProfileViewModel;
+import com.safescan.android.ui.widget.QrFrameView;
+import com.safescan.android.ui.widget.ToastHelper;
 import com.safescan.android.util.UiMotion;
 
 public class ProfileFragment extends Fragment {
 
     private ProfileViewModel viewModel;
     private TextView tvInitials, tvFullName, tvEmail, tvVerifiedBadge, tvMobile, tvCreatedAt;
+    private QrFrameView profileFrame;
     private UserProfile currentProfile;
 
     @Nullable
@@ -40,12 +42,15 @@ public class ProfileFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(this).get(ProfileViewModel.class);
+        profileFrame = view.findViewById(R.id.profileFrame);
         tvInitials = view.findViewById(R.id.tvInitials);
         tvFullName = view.findViewById(R.id.tvFullName);
         tvEmail = view.findViewById(R.id.tvEmail);
         tvVerifiedBadge = view.findViewById(R.id.tvVerifiedBadge);
         tvMobile = view.findViewById(R.id.tvMobile);
         tvCreatedAt = view.findViewById(R.id.tvCreatedAt);
+
+        profileFrame.playMount();
 
         view.findViewById(R.id.btnEditProfile).setOnClickListener(v -> {
             Intent intent = new Intent(requireContext(), EditProfileActivity.class);
@@ -80,11 +85,12 @@ public class ProfileFragment extends Fragment {
                 tvMobile.setText("Mobile: " + res.data.mobileNumber);
                 tvCreatedAt.setText("Member since: " + (res.data.createdAt != null ? res.data.createdAt.substring(0, 10) : "-"));
                 tvVerifiedBadge.setText(res.data.verified ? "VERIFIED ACCOUNT" : "UNVERIFIED");
+                profileFrame.setState(res.data.verified ? QrFrameView.State.SAFE : QrFrameView.State.IDLE);
                 if (res.data.fullName != null && !res.data.fullName.isEmpty()) {
                     tvInitials.setText(String.valueOf(res.data.fullName.charAt(0)).toUpperCase());
                 }
             } else if (res.status == Resource.Status.ERROR) {
-                Toast.makeText(requireContext(), res.message, Toast.LENGTH_SHORT).show();
+                ToastHelper.show(requireContext(), ToastHelper.Type.DANGER, res.message);
             }
         });
     }

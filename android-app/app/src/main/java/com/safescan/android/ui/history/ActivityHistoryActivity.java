@@ -4,9 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,14 +15,17 @@ import com.safescan.android.R;
 import com.safescan.android.data.model.ApiModels.UserActivityItem;
 import com.safescan.android.data.repository.Resource;
 import com.safescan.android.data.repository.SafeScanRepository;
+import com.safescan.android.ui.widget.ModuleLoaderView;
+import com.safescan.android.ui.widget.ToastHelper;
+import com.safescan.android.util.UiMotion;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ActivityHistoryActivity extends AppCompatActivity {
 
-    private ProgressBar progressBar;
-    private TextView tvEmptyState;
+    private ModuleLoaderView progressBar;
+    private TextView tvEmptyState, tvListCount;
     private final List<UserActivityItem> items = new ArrayList<>();
     private ActivityAdapter adapter;
 
@@ -32,8 +33,10 @@ public class ActivityHistoryActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_simple_list);
+        UiMotion.applyEdgeToEdge(this, findViewById(R.id.simpleListRoot));
 
         ((TextView) findViewById(R.id.tvListTitle)).setText("Activity History");
+        tvListCount = findViewById(R.id.tvListCount);
         progressBar = findViewById(R.id.progressBar);
         tvEmptyState = findViewById(R.id.tvEmptyState);
         tvEmptyState.setText("No activity recorded yet.");
@@ -53,10 +56,12 @@ public class ActivityHistoryActivity extends AppCompatActivity {
                 items.clear();
                 if (res.data.items != null) items.addAll(res.data.items);
                 adapter.notifyDataSetChanged();
+                tvListCount.setVisibility(View.VISIBLE);
+                tvListCount.setText(String.valueOf(items.size()));
                 tvEmptyState.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
             } else {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(this, res.message, Toast.LENGTH_SHORT).show();
+                ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
             }
         });
     }

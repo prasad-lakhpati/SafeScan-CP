@@ -1,51 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/simpleListRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_primary"
-    android:orientation="vertical"
-    android:paddingHorizontal="@dimen/screen_padding_horizontal"
-    android:paddingVertical="@dimen/space_2">
+    android:background="@color/bg_0">
 
-    <TextView
-        android:id="@+id/btnBack"
-        style="@style/SafeScan.BackLink" />
-
-    <TextView
-        android:id="@+id/tvListTitle"
-        style="@style/SafeScan.Text.H2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_1" />
-
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="@dimen/space_3"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/tvEmptyState"
-        style="@style/SafeScan.Text.Body"
+    <com.safescan.android.ui.widget.AuroraBackgroundView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_3"
-        android:background="@drawable/bg_card_surface"
-        android:drawableTop="@drawable/ic_empty_state"
-        android:drawablePadding="@dimen/space_1"
-        android:drawableTint="@color/text_muted"
-        android:gravity="center"
-        android:padding="@dimen/space_3"
-        android:visibility="gone" />
+        android:layout_height="match_parent"
+        app:auroraTone="neutral" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerList"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/space_2"
-        android:layout_weight="1"
-        android:layoutAnimation="@anim/layout_animation_fall_down" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding_horizontal"
+        android:paddingVertical="@dimen/space_2">
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/btnBack"
+            style="@style/SafeScan.BackLink" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvListTitle"
+                style="@style/SafeScan.Text.H2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvListCount"
+                style="@style/TextAppearance.SafeScan.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_pill"
+                android:backgroundTint="@color/violet_20"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/cyan"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <com.safescan.android.ui.widget.ModuleLoaderView
+            android:id="@+id/progressBar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/space_3"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvEmptyState"
+            style="@style/SafeScan.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_3"
+            android:background="@drawable/bg_card_surface"
+            android:drawableTop="@drawable/ic_empty_state"
+            android:drawablePadding="@dimen/space_1_5"
+            android:gravity="center"
+            android:padding="@dimen/space_3"
+            android:textColor="@color/text_mid"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/space_2"
+            android:layout_weight="1"
+            android:layoutAnimation="@anim/layout_animation_fall_down" />
+
+    </LinearLayout>
+</FrameLayout>

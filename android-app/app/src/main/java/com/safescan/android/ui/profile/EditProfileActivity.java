@@ -1,7 +1,6 @@
 package com.safescan.android.ui.profile;
 
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,25 +11,33 @@ import com.safescan.android.data.model.ApiModels.UpdateProfileRequest;
 import com.safescan.android.data.model.ApiModels.UserProfile;
 import com.safescan.android.data.repository.Resource;
 import com.safescan.android.data.repository.SafeScanRepository;
+import com.safescan.android.ui.widget.QrFrameView;
+import com.safescan.android.ui.widget.ToastHelper;
+import com.safescan.android.util.UiMotion;
 
 public class EditProfileActivity extends AppCompatActivity {
 
     public static final String EXTRA_PROFILE = "extra_profile";
 
     private SafeScanRepository repository;
+    private QrFrameView qrCard;
     private TextInputEditText etFullName, etMobile, etCurrentPassword, etNewPassword, etConfirmPassword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_profile);
+        UiMotion.applyEdgeToEdge(this, findViewById(R.id.editProfileRoot));
 
         repository = new SafeScanRepository(this);
+        qrCard = findViewById(R.id.qrCard);
         etFullName = findViewById(R.id.etFullName);
         etMobile = findViewById(R.id.etMobile);
         etCurrentPassword = findViewById(R.id.etCurrentPassword);
         etNewPassword = findViewById(R.id.etNewPassword);
         etConfirmPassword = findViewById(R.id.etConfirmPassword);
+
+        qrCard.playMount();
 
         UserProfile profile = (UserProfile) getIntent().getSerializableExtra(EXTRA_PROFILE);
         if (profile != null) {
@@ -47,15 +54,17 @@ public class EditProfileActivity extends AppCompatActivity {
         String name = textOf(etFullName);
         String mobile = textOf(etMobile);
         if (name.length() < 2 || mobile.length() < 10) {
-            Toast.makeText(this, "Enter valid name and mobile number", Toast.LENGTH_SHORT).show();
+            UiMotion.shake(qrCard);
+            ToastHelper.show(this, ToastHelper.Type.WARN, "Enter valid name and mobile number");
             return;
         }
         repository.updateProfile(new UpdateProfileRequest(name, mobile)).observe(this, res -> {
             if (res.status == Resource.Status.SUCCESS) {
-                Toast.makeText(this, "Profile updated", Toast.LENGTH_SHORT).show();
+                ToastHelper.show(this, ToastHelper.Type.SAFE, "Profile updated");
                 finish();
             } else if (res.status == Resource.Status.ERROR) {
-                Toast.makeText(this, res.message, Toast.LENGTH_LONG).show();
+                UiMotion.shake(qrCard);
+                ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
             }
         });
     }
@@ -65,15 +74,16 @@ public class EditProfileActivity extends AppCompatActivity {
         String nw = textOf(etNewPassword);
         String cnf = textOf(etConfirmPassword);
         if (cur.isEmpty() || nw.length() < 8 || !nw.equals(cnf)) {
-            Toast.makeText(this, "Enter current password and matching 8+ char new password", Toast.LENGTH_LONG).show();
+            ToastHelper.show(this, ToastHelper.Type.WARN,
+                    "Enter current password and matching 8+ char new password");
             return;
         }
         repository.changePassword(new ChangePasswordRequest(cur, nw, cnf)).observe(this, res -> {
             if (res.status == Resource.Status.SUCCESS) {
-                Toast.makeText(this, "Password changed successfully", Toast.LENGTH_LONG).show();
+                ToastHelper.show(this, ToastHelper.Type.SAFE, "Password changed successfully");
                 finish();
             } else if (res.status == Resource.Status.ERROR) {
-                Toast.makeText(this, res.message, Toast.LENGTH_LONG).show();
+                ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
             }
         });
     }

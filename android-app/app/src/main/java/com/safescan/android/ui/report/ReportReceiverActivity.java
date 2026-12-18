@@ -4,9 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
-import android.widget.ProgressBar;
 import android.widget.Spinner;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -15,6 +13,10 @@ import com.safescan.android.R;
 import com.safescan.android.data.model.ApiModels.CreateReportRequest;
 import com.safescan.android.data.repository.Resource;
 import com.safescan.android.data.repository.SafeScanRepository;
+import com.safescan.android.ui.widget.ModuleLoaderView;
+import com.safescan.android.ui.widget.QrFrameView;
+import com.safescan.android.ui.widget.ToastHelper;
+import com.safescan.android.util.UiMotion;
 import com.safescan.android.util.UpiQrParser;
 
 import java.math.BigDecimal;
@@ -36,15 +38,18 @@ public class ReportReceiverActivity extends AppCompatActivity {
     private TextInputEditText etUpiId, etReceiverName, etDescription, etAmount, etEvidence, etNickname;
     private Spinner spinnerCategory;
     private CheckBox cbSavePersonal;
-    private ProgressBar progressBar;
+    private ModuleLoaderView progressBar;
+    private QrFrameView qrCard;
     private SafeScanRepository repository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_report_receiver);
+        UiMotion.applyEdgeToEdge(this, findViewById(R.id.reportReceiverRoot));
 
         repository = new SafeScanRepository(this);
+        qrCard = findViewById(R.id.qrCard);
         etUpiId = findViewById(R.id.etUpiId);
         etReceiverName = findViewById(R.id.etReceiverName);
         etDescription = findViewById(R.id.etDescription);
@@ -54,6 +59,8 @@ public class ReportReceiverActivity extends AppCompatActivity {
         spinnerCategory = findViewById(R.id.spinnerCategory);
         cbSavePersonal = findViewById(R.id.cbSavePersonal);
         progressBar = findViewById(R.id.progressBar);
+
+        qrCard.playMount();
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, CATEGORIES);
@@ -74,10 +81,12 @@ public class ReportReceiverActivity extends AppCompatActivity {
 
         if (!UpiQrParser.isValidUpiId(upiId)) {
             etUpiId.setError("Enter a valid UPI ID (e.g. name@bank)");
+            UiMotion.shake(qrCard);
             return;
         }
         if (desc.length() < 10) {
             etDescription.setError("Please describe the incident (min 10 chars)");
+            UiMotion.shake(qrCard);
             return;
         }
 
@@ -92,6 +101,7 @@ public class ReportReceiverActivity extends AppCompatActivity {
                 req.amountInvolved = new BigDecimal(amtStr);
             } catch (NumberFormatException e) {
                 etAmount.setError("Invalid amount");
+                UiMotion.shake(qrCard);
                 return;
             }
         }
@@ -104,11 +114,13 @@ public class ReportReceiverActivity extends AppCompatActivity {
                 progressBar.setVisibility(View.VISIBLE);
             } else if (res.status == Resource.Status.SUCCESS) {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(this, "Report submitted successfully", Toast.LENGTH_LONG).show();
+                qrCard.setState(QrFrameView.State.SAFE);
+                ToastHelper.show(this, ToastHelper.Type.SAFE, "Report submitted successfully");
                 finish();
             } else {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(this, res.message, Toast.LENGTH_LONG).show();
+                UiMotion.shake(qrCard);
+                ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
             }
         });
     }

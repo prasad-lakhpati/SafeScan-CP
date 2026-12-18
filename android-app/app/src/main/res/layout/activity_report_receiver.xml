@@ -1,157 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/reportReceiverRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_primary"
-    android:fillViewport="true">
+    android:background="@color/bg_0">
 
-    <LinearLayout
+    <com.safescan.android.ui.widget.AuroraBackgroundView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="@dimen/screen_padding_horizontal"
-        android:paddingVertical="@dimen/space_2">
+        android:layout_height="match_parent"
+        app:auroraTone="danger" />
 
-        <TextView
-            android:id="@+id/btnBack"
-            style="@style/SafeScan.BackLink" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <TextView
-            style="@style/SafeScan.Text.H2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_1"
-            android:text="Report Suspicious Receiver" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/SafeScan.TextInputLayout"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_2"
-            android:hint="Receiver UPI ID *">
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding_horizontal"
+            android:paddingVertical="@dimen/space_2">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etUpiId"
+            <TextView
+                android:id="@+id/btnBack"
+                style="@style/SafeScan.BackLink" />
+
+            <TextView
+                style="@style/TextAppearance.SafeScan.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_1"
+                android:text="COMMUNITY FRAUD REPORT"
+                android:textColor="@color/red" />
+
+            <TextView
+                style="@style/SafeScan.Text.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Report Suspicious Receiver" />
+
+            <com.safescan.android.ui.widget.QrFrameView
+                android:id="@+id/qrCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textEmailAddress" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginTop="@dimen/space_2"
+                android:padding="@dimen/space_1"
+                app:qrFrameArm="18dp"
+                app:qrFrameInset="2dp"
+                app:qrFrameState="danger">
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/SafeScan.TextInputLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Receiver Name (optional)">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_surface"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_2">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etReceiverName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textPersonName" />
-        </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SafeScan.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Receiver UPI ID *">
 
-        <TextView
-            style="@style/SafeScan.Text.Caption"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_2"
-            android:text="Category *"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etUpiId"
+                            style="@style/TextAppearance.SafeScan.Mono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textEmailAddress"
+                            android:textColor="@color/text_hi" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-        <Spinner
-            android:id="@+id/spinnerCategory"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/min_tap_target"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/bg_card_surface"
-            android:paddingHorizontal="12dp" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SafeScan.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Receiver Name (optional)">
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/SafeScan.TextInputLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Incident Description * (min 10 chars)">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etReceiverName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPersonName"
+                            android:textColor="@color/text_hi" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textMultiLine"
-                android:minLines="3" />
-        </com.google.android.material.textfield.TextInputLayout>
+                    <TextView
+                        style="@style/TextAppearance.SafeScan.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_2"
+                        android:text="CATEGORY *"
+                        android:textColor="@color/text_mid" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/SafeScan.TextInputLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Amount Involved (INR, optional)">
+                    <Spinner
+                        android:id="@+id/spinnerCategory"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_tap_target"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_card_surface"
+                        android:paddingHorizontal="12dp" />
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etAmount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="numberDecimal" />
-        </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SafeScan.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Incident Description * (min 10 chars)">
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/SafeScan.TextInputLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Evidence Reference / UTR (optional)">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textMultiLine"
+                            android:minLines="3"
+                            android:textColor="@color/text_hi" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEvidence"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text" />
-        </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SafeScan.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Amount Involved (INR, optional)">
 
-        <CheckBox
-            android:id="@+id/cbSavePersonal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:checked="true"
-            android:minHeight="@dimen/min_tap_target"
-            android:text="Also save to my personal reported accounts list"
-            android:textColor="@color/text_primary" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAmount"
+                            style="@style/TextAppearance.SafeScan.Mono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal"
+                            android:textColor="@color/text_hi" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/SafeScan.TextInputLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_1"
-            android:hint="Personal Nickname (optional)">
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SafeScan.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Evidence Reference / UTR (optional)">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etNickname"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text" />
-        </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEvidence"
+                            style="@style/TextAppearance.SafeScan.Mono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:textColor="@color/text_hi" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-        <ProgressBar
-            android:id="@+id/progressBar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="12dp"
-            android:visibility="gone" />
+                    <CheckBox
+                        android:id="@+id/cbSavePersonal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:buttonTint="@color/cyan"
+                        android:checked="true"
+                        android:minHeight="@dimen/min_tap_target"
+                        android:text="Also save to my personal reported accounts list"
+                        android:textColor="@color/text_hi" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSubmitReport"
-            style="@style/SafeScan.DangerButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_3"
-            android:layout_marginBottom="@dimen/space_2"
-            android:text="Submit Report" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SafeScan.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_1"
+                        android:hint="Personal Nickname (optional)">
 
-    </LinearLayout>
-</ScrollView>
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNickname"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:textColor="@color/text_hi" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.safescan.android.ui.widget.ModuleLoaderView
+                        android:id="@+id/progressBar"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="12dp"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSubmitReport"
+                        style="@style/Widget.SafeScan.Button.Danger"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_2"
+                        android:text="Submit Report" />
+                </LinearLayout>
+            </com.safescan.android.ui.widget.QrFrameView>
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

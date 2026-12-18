@@ -5,9 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,15 +17,18 @@ import com.safescan.android.data.model.ApiModels.ScanHistoryItem;
 import com.safescan.android.data.repository.Resource;
 import com.safescan.android.data.repository.SafeScanRepository;
 import com.safescan.android.ui.scan.PaymentDetailsActivity;
+import com.safescan.android.ui.widget.ModuleLoaderView;
+import com.safescan.android.ui.widget.ToastHelper;
 import com.safescan.android.util.RiskUiHelper;
+import com.safescan.android.util.UiMotion;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ScanHistoryActivity extends AppCompatActivity {
 
-    private ProgressBar progressBar;
-    private TextView tvEmptyState;
+    private ModuleLoaderView progressBar;
+    private TextView tvEmptyState, tvListCount;
     private final List<ScanHistoryItem> items = new ArrayList<>();
     private ScanAdapter adapter;
 
@@ -35,8 +36,10 @@ public class ScanHistoryActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_simple_list);
+        UiMotion.applyEdgeToEdge(this, findViewById(R.id.simpleListRoot));
 
         ((TextView) findViewById(R.id.tvListTitle)).setText("Scan History");
+        tvListCount = findViewById(R.id.tvListCount);
         progressBar = findViewById(R.id.progressBar);
         tvEmptyState = findViewById(R.id.tvEmptyState);
         tvEmptyState.setText("No scan history yet.");
@@ -56,10 +59,12 @@ public class ScanHistoryActivity extends AppCompatActivity {
                 items.clear();
                 if (res.data.items != null) items.addAll(res.data.items);
                 adapter.notifyDataSetChanged();
+                tvListCount.setVisibility(View.VISIBLE);
+                tvListCount.setText(String.valueOf(items.size()));
                 tvEmptyState.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
             } else {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(this, res.message, Toast.LENGTH_SHORT).show();
+                ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
             }
         });
     }
@@ -82,6 +87,7 @@ public class ScanHistoryActivity extends AppCompatActivity {
                 Intent intent = new Intent(ScanHistoryActivity.this, PaymentDetailsActivity.class);
                 intent.putExtra(PaymentDetailsActivity.EXTRA_SCAN_ID, item.id);
                 startActivity(intent);
+                overridePendingTransition(R.anim.screen_enter, R.anim.screen_exit);
             });
         }
 

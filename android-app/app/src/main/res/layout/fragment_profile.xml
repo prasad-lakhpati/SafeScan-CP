@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_primary"
+    android:background="@android:color/transparent"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,57 +11,67 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/screen_padding_horizontal"
-        android:paddingVertical="@dimen/space_2">
+        android:paddingTop="@dimen/space_2"
+        android:paddingBottom="@dimen/dock_bottom_clearance">
 
-        <LinearLayout
+        <com.safescan.android.ui.widget.QrFrameView
+            android:id="@+id/profileFrame"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_gradient_header"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="@dimen/space_2">
-
-            <TextView
-                android:id="@+id/tvInitials"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:background="@drawable/bg_avatar_circle"
-                android:gravity="center"
-                android:text="U"
-                android:textColor="@color/on_primary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+            android:padding="@dimen/space_1"
+            app:qrFrameArm="18dp"
+            app:qrFrameInset="2dp">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:background="@drawable/bg_gradient_header"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_2">
 
                 <TextView
-                    android:id="@+id/tvFullName"
-                    style="@style/SafeScan.Text.H3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:id="@+id/tvInitials"
+                    style="@style/TextAppearance.SafeScan.Title"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:gravity="center"
+                    android:text="U"
+                    android:textColor="@color/cyan"
+                    android:textSize="22sp" />
 
-                <TextView
-                    android:id="@+id/tvEmail"
-                    style="@style/SafeScan.Text.Body"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="13sp" />
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvVerifiedBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textColor="@color/risk_safe"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvFullName"
+                        style="@style/SafeScan.Text.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/tvEmail"
+                        style="@style/SafeScan.Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvVerifiedBadge"
+                        style="@style/TextAppearance.SafeScan.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/mint"
+                        android:textSize="11sp" />
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
+        </com.safescan.android.ui.widget.QrFrameView>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -72,11 +83,11 @@
 
             <TextView
                 android:id="@+id/tvMobile"
+                style="@style/TextAppearance.SafeScan.Mono"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textColor="@color/text_hi"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvCreatedAt"
@@ -86,49 +97,106 @@
                 android:layout_marginTop="6dp" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnEditProfile"
-            style="@style/SafeScan.OutlinedButton"
-            android:layout_width="match_parent"
+        <TextView
+            style="@style/TextAppearance.SafeScan.Label"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_3"
-            android:text="Edit Profile &amp; Password" />
+            android:text="ACCOUNT &amp; LOGS"
+            android:textColor="@color/cyan" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnScanHistory"
-            style="@style/SafeScan.OutlinedButton"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Scan History" />
+            android:layout_marginTop="@dimen/space_1"
+            android:background="@drawable/bg_card_surface"
+            android:orientation="vertical"
+            android:padding="@dimen/space_1">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnActivityHistory"
-            style="@style/SafeScan.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Activity History" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditProfile"
+                style="@style/Widget.SafeScan.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:paddingHorizontal="12dp"
+                android:text="Edit Profile &amp; Password"
+                android:textColor="@color/text_hi"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="end"
+                app:iconTint="@color/text_mid" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnNotifications"
-            style="@style/SafeScan.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Notifications" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="12dp"
+                android:background="@color/line" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScanHistory"
+                style="@style/Widget.SafeScan.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:paddingHorizontal="12dp"
+                android:text="Scan History"
+                android:textColor="@color/text_hi"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="end"
+                app:iconTint="@color/text_mid" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="12dp"
+                android:background="@color/line" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnActivityHistory"
+                style="@style/Widget.SafeScan.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:paddingHorizontal="12dp"
+                android:text="Activity History"
+                android:textColor="@color/text_hi"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="end"
+                app:iconTint="@color/text_mid" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="12dp"
+                android:background="@color/line" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNotifications"
+                style="@style/Widget.SafeScan.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:paddingHorizontal="12dp"
+                android:text="Notifications"
+                android:textColor="@color/text_hi"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="end"
+                app:iconTint="@color/text_mid" />
+        </LinearLayout>
+
+        <!-- Hidden in dark-only Signal in the Dark theme -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnToggleTheme"
-            style="@style/SafeScan.OutlinedButton"
+            style="@style/Widget.SafeScan.Button.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Switch Light / Dark Theme" />
+            android:text="Switch Light / Dark Theme"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
-            style="@style/SafeScan.DangerButton"
+            style="@style/Widget.SafeScan.Button.Danger"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_3"

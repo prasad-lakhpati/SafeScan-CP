@@ -1,57 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/manualSearchRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_primary"
-    android:fillViewport="true">
+    android:background="@color/bg_0">
 
-    <LinearLayout
+    <com.safescan.android.ui.widget.AuroraBackgroundView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="@dimen/screen_padding_horizontal"
-        android:paddingVertical="@dimen/space_2">
+        android:layout_height="match_parent"
+        app:auroraTone="neutral" />
 
-        <TextView
-            android:id="@+id/btnBack"
-            style="@style/SafeScan.BackLink" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <TextView
-            style="@style/SafeScan.Text.H2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_1"
-            android:text="Manual UPI Search" />
-
-        <TextView
-            style="@style/SafeScan.Text.Body"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_1"
-            android:text="Search by UPI ID (e.g. shop@okaxis) or receiver name." />
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding_horizontal"
+            android:paddingVertical="@dimen/space_2">
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/SafeScan.TextInputLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_3"
-            android:hint="UPI ID or Receiver Name">
+            <TextView
+                android:id="@+id/btnBack"
+                style="@style/SafeScan.BackLink" />
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etSearchQuery"
+            <TextView
+                style="@style/TextAppearance.SafeScan.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:text="RECEIVER LOOKUP"
+                android:textColor="@color/cyan" />
+
+            <TextView
+                style="@style/SafeScan.Text.H1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_0_5"
+                android:text="Manual UPI Search" />
+
+            <TextView
+                style="@style/SafeScan.Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:imeOptions="actionSearch"
-                android:inputType="text" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginTop="@dimen/space_0_5"
+                android:text="Check a UPI ID (e.g. shop@okaxis), phone number, or receiver name." />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSearch"
-            style="@style/SafeScan.PrimaryButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_2"
-            android:text="Search Receivers" />
+            <com.safescan.android.ui.widget.QrFrameView
+                android:id="@+id/qrCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:padding="@dimen/space_1"
+                app:qrFrameArm="18dp"
+                app:qrFrameInset="2dp"
+                app:qrFrameState="scanning">
 
-    </LinearLayout>
-</ScrollView>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_surface"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_2">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SafeScan.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="UPI ID or Receiver Name">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etSearchQuery"
+                            style="@style/TextAppearance.SafeScan.Mono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionSearch"
+                            android:inputType="text"
+                            android:textColor="@color/text_hi" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPaste"
+                        style="@style/Widget.SafeScan.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="4dp"
+                        android:text="Paste from clipboard" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSearch"
+                        style="@style/Widget.SafeScan.Button.Primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_1"
+                        android:text="Check Receiver" />
+                </LinearLayout>
+            </com.safescan.android.ui.widget.QrFrameView>
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

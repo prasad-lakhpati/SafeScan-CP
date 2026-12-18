@@ -1,47 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="64dp"
-    android:height="64dp"
-    android:viewportWidth="64"
-    android:viewportHeight="64">
-    <!-- Outer geometric shield with indigo-to-cyan gradient -->
-    <path android:pathData="M32,4 L54,12.5 L54,30 C54,44.5 44.5,55.5 32,60 C19.5,55.5 10,44.5 10,30 L10,12.5 Z">
-        <aapt:attr name="android:fillColor">
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- shield body -->
+    <path
+        android:fillColor="#0A0A0D"
+        android:pathData="M54,22 L79,31 L79,54 C79,70 68,81 54,87 C40,81 29,70 29,54 L29,31 Z"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2">
+        <aapt:attr name="android:strokeColor">
             <gradient
-                android:endX="54"
-                android:endY="60"
-                android:startX="10"
-                android:startY="4"
-                android:type="linear">
-                <item
-                    android:color="#5B46F6"
-                    android:offset="0" />
-                <item
-                    android:color="#0EA5E9"
-                    android:offset="1" />
-            </gradient>
+                android:endColor="#8E8E9E"
+                android:endX="79"
+                android:endY="87"
+                android:startColor="#F5F5F7"
+                android:startX="29"
+                android:startY="22"
+                android:type="linear" />
         </aapt:attr>
     </path>
-    <!-- Inner subtle shield highlight -->
+
+    <!-- finder eye -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M32,7.5 L50.5,14.8 L50.5,30 C50.5,42.5 42.3,52.2 32,56.2 C21.7,52.2 13.5,42.5 13.5,30 L13.5,14.8 Z"
-        android:strokeColor="#40FFFFFF"
-        android:strokeWidth="1.5" />
-    <!-- QR Corner Reticle Brackets + Verification Check -->
+        android:fillColor="#D4D4DC"
+        android:fillType="evenOdd"
+        android:pathData="M37,35 h13 v13 h-13 z M40,38 v7 h7 v-7 z" />
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M21,25 V21 H25 M39,21 H43 V25 M21,37 V41 H25 M39,41 H43 V37"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#9E9EA9"
+        android:pathData="M42,40 h3 v3 h-3 z" />
+
+    <!-- data modules -->
+    <path
+        android:fillColor="#8E8E9E"
+        android:pathData="M54,35 h4 v4 h-4 z M61,35 h4 v4 h-4 z M68,35 h4 v4 h-4 z M54,42 h4 v4 h-4 z M68,42 h4 v4 h-4 z M61,49 h4 v4 h-4 z" />
+
+    <!-- check mark -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,64 L51,72 L67,55"
+        android:strokeColor="#F5F5F7"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="2.5" />
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M25.5,31.5 L30,36 L39,26.5"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="3" />
+        android:strokeWidth="4.4" />
 </vector>

@@ -1,14 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+
+    <!-- Faded QR modules -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M21,21l-4.35,-4.35M11,19a8,8 0 1,0 0,-16a8,8 0 0,0 0,16z"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#26FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M14,14 h14 v14 h-14 z M17,17 v8 h8 v-8 z" />
+    <path
+        android:fillColor="#229E9EA9"
+        android:pathData="M20,20 h2 v2 h-2 z M32,14 h5 v5 h-5 z M40,14 h5 v5 h-5 z M32,22 h5 v5 h-5 z" />
+    <path
+        android:fillColor="#26D4D4DC"
+        android:fillType="evenOdd"
+        android:pathData="M44,14 h14 v14 h-14 z M47,17 v8 h8 v-8 z" />
+    <path
+        android:fillColor="#228E8E9E"
+        android:fillType="evenOdd"
+        android:pathData="M14,44 h14 v14 h-14 z M17,47 v8 h8 v-8 z" />
+    <path
+        android:fillColor="#1E9E9EA9"
+        android:pathData="M14,32 h5 v5 h-5 z M22,32 h5 v5 h-5 z M32,32 h5 v5 h-5 z M32,44 h5 v5 h-5 z" />
+
+    <!-- Floating magnifier accent -->
+    <path
+        android:fillColor="#0A0A0D"
+        android:pathData="M48,38 C54.6,38 60,43.4 60,50 C60,56.6 54.6,62 48,62 C41.4,62 36,56.6 36,50 C36,43.4 41.4,38 48,38 Z"
+        android:strokeColor="#E4E4EA"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M56.5,58.5 L63,65"
+        android:strokeColor="#9E9EA9"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2" />
+        android:strokeWidth="3" />
 </vector>

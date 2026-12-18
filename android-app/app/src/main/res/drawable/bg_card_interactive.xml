@@ -1,5 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/purple_accent_soft">
-    <item android:drawable="@drawable/bg_card_surface" />
+    android:color="#1FFFFFFF">
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <layer-list>
+                    <item>
+                        <shape android:shape="rectangle">
+                            <corners android:radius="@dimen/card_radius" />
+                            <solid android:color="#3A3A46" />
+                        </shape>
+                    </item>
+                    <item
+                        android:bottom="1dp"
+                        android:left="1dp"
+                        android:right="1dp"
+                        android:top="1dp">
+                        <shape android:shape="rectangle">
+                            <corners android:radius="@dimen/card_radius" />
+                            <solid android:color="@color/bg_3" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:drawable="@drawable/bg_card_surface" />
+        </selector>
+    </item>
 </ripple>

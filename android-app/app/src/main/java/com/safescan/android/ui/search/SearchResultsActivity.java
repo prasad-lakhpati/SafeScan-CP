@@ -5,9 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,7 +19,10 @@ import com.safescan.android.data.repository.Resource;
 import com.safescan.android.data.repository.SafeScanRepository;
 import com.safescan.android.ml.LocalRiskAssessmentEngine;
 import com.safescan.android.ui.scan.PaymentDetailsActivity;
+import com.safescan.android.ui.widget.ModuleLoaderView;
+import com.safescan.android.ui.widget.ToastHelper;
 import com.safescan.android.util.RiskUiHelper;
+import com.safescan.android.util.UiMotion;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,7 @@ public class SearchResultsActivity extends AppCompatActivity {
 
     public static final String EXTRA_QUERY = "extra_query";
 
-    private ProgressBar progressBar;
+    private ModuleLoaderView progressBar;
     private TextView tvEmptyState;
     private final List<UnifiedSearchResultItem> results = new ArrayList<>();
     private ResultsAdapter adapter;
@@ -40,6 +41,7 @@ public class SearchResultsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_results);
+        UiMotion.applyEdgeToEdge(this, findViewById(R.id.searchResultsRoot));
 
         mlEngine = new LocalRiskAssessmentEngine(this);
 
@@ -65,7 +67,6 @@ public class SearchResultsActivity extends AppCompatActivity {
                 results.clear();
                 if (res.data.results != null) {
                     for (UnifiedSearchResultItem item : res.data.results) {
-                        // Apply offline ML risk prediction if risk is unknown/not assessed
                         if (item.riskLevel == null || "NOT_ASSESSED".equals(item.riskLevel) || "UNKNOWN".equals(item.riskLevel)) {
                             ReceiverProfile tempProfile = new ReceiverProfile();
                             tempProfile.upiId = item.upiId;
@@ -76,10 +77,11 @@ public class SearchResultsActivity extends AppCompatActivity {
                     }
                 }
                 adapter.notifyDataSetChanged();
+                recycler.scheduleLayoutAnimation();
                 tvEmptyState.setVisibility(results.isEmpty() ? View.VISIBLE : View.GONE);
             } else {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(this, res.message, Toast.LENGTH_SHORT).show();
+                ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
             }
         });
     }
@@ -105,28 +107,28 @@ public class SearchResultsActivity extends AppCompatActivity {
             UnifiedSearchResultItem item = results.get(position);
             String displayTitle = item.receiverName != null && !item.receiverName.isEmpty() ? item.receiverName : item.upiId;
             holder.tvTitle.setText(displayTitle);
-            
+
             String subtitle = item.upiId + " • " + item.reportCount + " reports";
             if (item.phoneNumber != null && !item.phoneNumber.isEmpty()) {
                 subtitle += " • " + item.phoneNumber;
             }
             holder.tvSubtitle.setText(subtitle);
-            
+
             RiskUiHelper.applyRiskBadge(SearchResultsActivity.this, holder.tvBadge, item.riskLevel);
-            
+
             holder.itemView.setOnClickListener(v -> {
                 Intent intent = new Intent(SearchResultsActivity.this, PaymentDetailsActivity.class);
-                // Convert back to ReceiverProfile format for existing Payment Details Activity UI
                 ReceiverProfile rp = new ReceiverProfile();
                 rp.id = item.sourceRecordId;
                 rp.upiId = item.upiId;
                 rp.displayName = item.receiverName;
                 rp.totalReports = (int) item.reportCount;
                 rp.verificationStatus = item.status;
-                
+
                 intent.putExtra(PaymentDetailsActivity.EXTRA_RECEIVER_PROFILE, rp);
-                intent.putExtra("extra_source", item.source); // QR or MANUAL route
+                intent.putExtra("extra_source", item.source);
                 startActivity(intent);
+                overridePendingTransition(R.anim.screen_enter, R.anim.screen_exit);
             });
         }
 

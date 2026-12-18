@@ -7,38 +7,80 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 
 import com.safescan.android.R;
+import com.safescan.android.ui.widget.AuroraBackgroundView;
+import com.safescan.android.ui.widget.QrFrameView;
 
+/**
+ * Single source of truth for semantic risk status styling across badges, cards, frames, and aurora.
+ */
 public final class RiskUiHelper {
+
+    public static final class RiskStyle {
+        public final String label;
+        public final int mainColor;
+        public final int tintColor;
+        public final QrFrameView.State frameState;
+        public final AuroraBackgroundView.Tone auroraTone;
+
+        public RiskStyle(String label, int mainColor, int tintColor,
+                         QrFrameView.State frameState, AuroraBackgroundView.Tone auroraTone) {
+            this.label = label;
+            this.mainColor = mainColor;
+            this.tintColor = tintColor;
+            this.frameState = frameState;
+            this.auroraTone = auroraTone;
+        }
+    }
 
     private RiskUiHelper() {
     }
 
-    public static void applyRiskBadge(Context context, TextView badge, String riskStatus) {
-        String status = riskStatus != null ? riskStatus : "NOT_ASSESSED";
-        badge.setText(status.replace('_', ' '));
-        int textColor;
-        int bgColor;
+    public static RiskStyle styleFor(Context context, String riskStatus) {
+        String status = riskStatus != null ? riskStatus.trim().toUpperCase() : "NOT_ASSESSED";
         switch (status) {
             case "SAFE":
-                textColor = ContextCompat.getColor(context, R.color.risk_safe);
-                bgColor = ContextCompat.getColor(context, R.color.risk_safe_bg);
-                break;
+            case "LOW":
+                return new RiskStyle(
+                        status.replace('_', ' '),
+                        ContextCompat.getColor(context, R.color.mint),
+                        ContextCompat.getColor(context, R.color.mint_12),
+                        QrFrameView.State.SAFE,
+                        AuroraBackgroundView.Tone.SAFE);
             case "SUSPICIOUS":
-                textColor = ContextCompat.getColor(context, R.color.risk_suspicious);
-                bgColor = ContextCompat.getColor(context, R.color.risk_suspicious_bg);
-                break;
+            case "MEDIUM":
+                return new RiskStyle(
+                        status.replace('_', ' '),
+                        ContextCompat.getColor(context, R.color.amber),
+                        ContextCompat.getColor(context, R.color.amber_12),
+                        QrFrameView.State.WARN,
+                        AuroraBackgroundView.Tone.WARN);
             case "DANGEROUS":
-                textColor = ContextCompat.getColor(context, R.color.risk_dangerous);
-                bgColor = ContextCompat.getColor(context, R.color.risk_dangerous_bg);
-                break;
+            case "HIGH":
+                return new RiskStyle(
+                        status.replace('_', ' '),
+                        ContextCompat.getColor(context, R.color.red),
+                        ContextCompat.getColor(context, R.color.red_12),
+                        QrFrameView.State.DANGER,
+                        AuroraBackgroundView.Tone.DANGER);
             default:
-                textColor = ContextCompat.getColor(context, R.color.risk_neutral);
-                bgColor = ContextCompat.getColor(context, R.color.risk_neutral_bg);
-                break;
+                return new RiskStyle(
+                        status.replace('_', ' '),
+                        ContextCompat.getColor(context, R.color.text_mid),
+                        ContextCompat.getColor(context, R.color.color_neutral_bg),
+                        QrFrameView.State.IDLE,
+                        AuroraBackgroundView.Tone.NEUTRAL);
         }
-        badge.setTextColor(textColor);
+    }
+
+    public static void applyRiskBadge(Context context, TextView badge, String riskStatus) {
+        if (badge == null) return;
+        RiskStyle style = styleFor(context, riskStatus);
+        badge.setText(style.label);
+        badge.setTextColor(style.mainColor);
         GradientDrawable pill = new GradientDrawable();
-        pill.setColor(bgColor);
+        pill.setColor(style.tintColor);
+        pill.setStroke((int) (1 * context.getResources().getDisplayMetrics().density),
+                (style.mainColor & 0x00FFFFFF) | 0x66000000);
         pill.setCornerRadius(999f);
         badge.setBackground(pill);
     }

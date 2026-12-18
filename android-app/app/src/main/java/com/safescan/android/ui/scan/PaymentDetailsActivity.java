@@ -1,21 +1,31 @@
 package com.safescan.android.ui.scan;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.safescan.android.R;
-import com.safescan.android.data.model.ApiModels.*;
+import com.safescan.android.data.model.ApiModels.CreateReportedAccountRequest;
+import com.safescan.android.data.model.ApiModels.PaymentDetails;
+import com.safescan.android.data.model.ApiModels.ReceiverProfile;
+import com.safescan.android.data.model.ApiModels.RiskAssessment;
 import com.safescan.android.data.repository.Resource;
 import com.safescan.android.data.repository.SafeScanRepository;
 import com.safescan.android.ui.report.ReportReceiverActivity;
+import com.safescan.android.ui.widget.AuroraBackgroundView;
+import com.safescan.android.ui.widget.QrFrameView;
+import com.safescan.android.ui.widget.SafetyScoreRingView;
+import com.safescan.android.ui.widget.ToastHelper;
 import com.safescan.android.util.RiskUiHelper;
+import com.safescan.android.util.UiMotion;
 
 import java.math.BigDecimal;
 
@@ -29,19 +39,25 @@ public class PaymentDetailsActivity extends AppCompatActivity {
     private SafeScanRepository repository;
     private TextView tvReceiverName, tvUpiId, tvAmount, tvVerificationStatus;
     private TextView tvRiskStatus, tvRiskScore, tvReportCount, tvExplanation, tvAssessmentMeta, tvDisclaimer;
+    private AuroraBackgroundView auroraBg;
+    private QrFrameView receiverFrame;
+    private SafetyScoreRingView safetyRing;
 
     private ReceiverProfile currentReceiver;
     private BigDecimal currentAmount;
     private String currentCurrency = "INR";
-    private com.safescan.android.ml.LocalRiskAssessmentEngine mlEngine;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_payment_details);
+        UiMotion.applyEdgeToEdge(this, findViewById(R.id.paymentDetailsRoot));
 
-        mlEngine = new com.safescan.android.ml.LocalRiskAssessmentEngine(this);
         repository = new SafeScanRepository(this);
+        auroraBg = findViewById(R.id.auroraBg);
+        receiverFrame = findViewById(R.id.receiverFrame);
+        safetyRing = findViewById(R.id.safetyRing);
+
         tvReceiverName = findViewById(R.id.tvReceiverName);
         tvUpiId = findViewById(R.id.tvUpiId);
         tvAmount = findViewById(R.id.tvAmount);
@@ -53,10 +69,13 @@ public class PaymentDetailsActivity extends AppCompatActivity {
         tvAssessmentMeta = findViewById(R.id.tvAssessmentMeta);
         tvDisclaimer = findViewById(R.id.tvDisclaimer);
 
+        receiverFrame.playMount();
+
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnReportReceiver).setOnClickListener(v -> openReportScreen());
         findViewById(R.id.btnSaveToList).setOnClickListener(v -> saveToPersonalList());
         findViewById(R.id.btnOpenUpiApp).setOnClickListener(v -> confirmUpiHandoff());
+        findViewById(R.id.btnCopyUpi).setOnClickListener(v -> copyUpiId(v));
 
         PaymentDetails details = (PaymentDetails) getIntent().getSerializableExtra(EXTRA_PAYMENT_DETAILS);
         ReceiverProfile receiver = (ReceiverProfile) getIntent().getSerializableExtra(EXTRA_RECEIVER_PROFILE);
@@ -72,7 +91,7 @@ public class PaymentDetailsActivity extends AppCompatActivity {
                 if (res.status == Resource.Status.SUCCESS && res.data != null) {
                     bindPaymentDetails(res.data);
                 } else if (res.status == Resource.Status.ERROR) {
-                    Toast.makeText(this, res.message, Toast.LENGTH_SHORT).show();
+                    ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
                 }
             });
         } else if (receiverId != null) {
@@ -80,9 +99,20 @@ public class PaymentDetailsActivity extends AppCompatActivity {
                 if (res.status == Resource.Status.SUCCESS && res.data != null) {
                     bindReceiver(res.data, null, "INR", null);
                 } else if (res.status == Resource.Status.ERROR) {
-                    Toast.makeText(this, res.message, Toast.LENGTH_SHORT).show();
+                    ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
                 }
             });
+        }
+    }
+
+    private void copyUpiId(View v) {
+        if (currentReceiver == null || currentReceiver.upiId == null) return;
+        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (cm != null) {
+            cm.setPrimaryClip(ClipData.newPlainText("UPI ID", currentReceiver.upiId));
+            v.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+            UiMotion.pulse(v);
+            ToastHelper.show(this, ToastHelper.Type.SAFE, "UPI ID copied");
         }
     }
 
@@ -114,20 +144,29 @@ public class PaymentDetailsActivity extends AppCompatActivity {
 
         tvReportCount.setText("Community Reports: " + receiver.totalReports);
 
-        // Apply offline ML risk prediction if risk is unknown/not assessed by backend
-        if (receiver.riskAssessment == null || "NOT_ASSESSED".equals(receiver.riskAssessment.riskStatus) || "UNKNOWN".equals(receiver.riskAssessment.riskStatus)) {
-            receiver.riskAssessment = mlEngine.evaluateRisk(receiver);
-        }
-
         RiskAssessment ra = receiver.riskAssessment;
         String riskStatus = ra != null && ra.riskStatus != null ? ra.riskStatus : "NOT_ASSESSED";
         RiskUiHelper.applyRiskBadge(this, tvRiskStatus, riskStatus);
+        RiskUiHelper.RiskStyle style = RiskUiHelper.styleFor(this, riskStatus);
+
+        auroraBg.setTone(style.auroraTone);
+        receiverFrame.setState(style.frameState);
+
+        int endColor = style.mainColor;
+        int startColor = style.frameState == QrFrameView.State.SAFE ? 0xFF9E9EA9 : style.mainColor;
+        safetyRing.setStatusColors(startColor, endColor);
 
         if (ra != null && ra.riskScore != null) {
             tvRiskScore.setVisibility(View.VISIBLE);
-            tvRiskScore.setText("Risk Score: " + ra.riskScore + " / 100");
+            tvRiskScore.setText(ra.riskScore + "/100");
+            safetyRing.animateTo(Math.max(0.12f, ra.riskScore.floatValue() / 100f));
         } else {
             tvRiskScore.setVisibility(View.GONE);
+            safetyRing.animateTo(style.frameState == QrFrameView.State.SAFE ? 0.85f : 0.4f);
+        }
+
+        if (style.frameState == QrFrameView.State.DANGER) {
+            UiMotion.shake(safetyRing);
         }
 
         tvExplanation.setText(ra != null && ra.explanation != null
@@ -144,6 +183,7 @@ public class PaymentDetailsActivity extends AppCompatActivity {
         intent.putExtra(ReportReceiverActivity.EXTRA_UPI_ID, currentReceiver.upiId);
         intent.putExtra(ReportReceiverActivity.EXTRA_RECEIVER_NAME, currentReceiver.displayName);
         startActivity(intent);
+        overridePendingTransition(R.anim.screen_enter, R.anim.screen_exit);
     }
 
     private void saveToPersonalList() {
@@ -152,9 +192,9 @@ public class PaymentDetailsActivity extends AppCompatActivity {
                 currentReceiver.upiId, currentReceiver.displayName, currentReceiver.displayName, null))
                 .observe(this, res -> {
                     if (res.status == Resource.Status.SUCCESS) {
-                        Toast.makeText(this, "Saved to your personal reported accounts", Toast.LENGTH_SHORT).show();
+                        ToastHelper.show(this, ToastHelper.Type.SAFE, "Saved to your personal reported accounts");
                     } else if (res.status == Resource.Status.ERROR) {
-                        Toast.makeText(this, res.message, Toast.LENGTH_SHORT).show();
+                        ToastHelper.show(this, ToastHelper.Type.DANGER, res.message);
                     }
                 });
     }
@@ -180,18 +220,10 @@ public class PaymentDetailsActivity extends AppCompatActivity {
                     try {
                         startActivity(Intent.createChooser(upiIntent, "Choose UPI App"));
                     } catch (Exception e) {
-                        Toast.makeText(this, "No UPI app installed on this device", Toast.LENGTH_SHORT).show();
+                        ToastHelper.show(this, ToastHelper.Type.WARN, "No UPI app installed on this device");
                     }
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        if (mlEngine != null) {
-            mlEngine.close();
-        }
     }
 }

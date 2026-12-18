@@ -57,6 +57,7 @@ public class ReportedAccountsAdapter extends RecyclerView.Adapter<ReportedAccoun
         holder.tvUpiId.setText(item.upiId + " • " + item.totalReports + " reports");
         holder.tvNotes.setText(item.notes != null && !item.notes.isEmpty() ? item.notes : "No personal notes");
         RiskUiHelper.applyRiskBadge(ctx, holder.tvRiskBadge, item.riskStatus);
+        holder.accentBar.setBackgroundColor(RiskUiHelper.styleFor(ctx, item.riskStatus).mainColor);
 
         holder.itemView.setOnClickListener(v -> listener.onOpenDetails(item));
         holder.btnEdit.setOnClickListener(v -> listener.onEdit(item));
@@ -69,10 +70,12 @@ public class ReportedAccountsAdapter extends RecyclerView.Adapter<ReportedAccoun
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
+        final View accentBar;
         final TextView tvNickname, tvUpiId, tvNotes, tvRiskBadge, btnEdit, btnDelete;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
+            accentBar = itemView.findViewById(R.id.accentBar);
             tvNickname = itemView.findViewById(R.id.tvNickname);
             tvUpiId = itemView.findViewById(R.id.tvUpiId);
             tvNotes = itemView.findViewById(R.id.tvNotes);

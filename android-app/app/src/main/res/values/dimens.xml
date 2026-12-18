@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Spacing Scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 -->
+    <dimen name="space_0_5">4dp</dimen>
     <dimen name="space_1">8dp</dimen>
+    <dimen name="space_1_5">12dp</dimen>
     <dimen name="space_2">16dp</dimen>
     <dimen name="space_3">24dp</dimen>
     <dimen name="space_4">32dp</dimen>
+    <dimen name="space_6">48dp</dimen>
+
+    <!-- Radii -->
+    <dimen name="chip_radius">6dp</dimen>
     <dimen name="card_radius">16dp</dimen>
     <dimen name="control_radius">14dp</dimen>
+    <dimen name="sheet_radius">24dp</dimen>
+    <dimen name="dock_radius">28dp</dimen>
+    <dimen name="pill_radius">999dp</dimen>
+
     <dimen name="min_tap_target">48dp</dimen>
     <dimen name="screen_padding_horizontal">20dp</dimen>
+    <dimen name="dock_bottom_clearance">120dp</dimen>
 </resources>

@@ -7,9 +7,7 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -25,13 +23,15 @@ import com.safescan.android.data.model.ApiModels.ReportedAccountItem;
 import com.safescan.android.data.repository.Resource;
 import com.safescan.android.ui.scan.PaymentDetailsActivity;
 import com.safescan.android.ui.viewmodel.ReportedAccountsViewModel;
+import com.safescan.android.ui.widget.ModuleLoaderView;
+import com.safescan.android.ui.widget.ToastHelper;
 
 public class ReportedAccountsFragment extends Fragment implements ReportedAccountsAdapter.Listener {
 
     private ReportedAccountsViewModel viewModel;
     private ReportedAccountsAdapter adapter;
-    private ProgressBar progressBar;
-    private TextView tvEmptyState;
+    private ModuleLoaderView progressBar;
+    private TextView tvEmptyState, tvCountBadge;
     private TextInputEditText etSearchSaved;
 
     @Nullable
@@ -46,6 +46,7 @@ public class ReportedAccountsFragment extends Fragment implements ReportedAccoun
         viewModel = new ViewModelProvider(this).get(ReportedAccountsViewModel.class);
         progressBar = view.findViewById(R.id.progressBar);
         tvEmptyState = view.findViewById(R.id.tvEmptyState);
+        tvCountBadge = view.findViewById(R.id.tvCountBadge);
         etSearchSaved = view.findViewById(R.id.etSearchSaved);
 
         RecyclerView recycler = view.findViewById(R.id.recyclerReported);
@@ -86,11 +87,12 @@ public class ReportedAccountsFragment extends Fragment implements ReportedAccoun
             } else if (res.status == Resource.Status.SUCCESS && res.data != null) {
                 progressBar.setVisibility(View.GONE);
                 adapter.setItems(res.data.items);
-                boolean empty = res.data.items == null || res.data.items.isEmpty();
-                tvEmptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
+                int count = res.data.items != null ? res.data.items.size() : 0;
+                tvCountBadge.setText(String.valueOf(count));
+                tvEmptyState.setVisibility(count == 0 ? View.VISIBLE : View.GONE);
             } else {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(requireContext(), res.message, Toast.LENGTH_SHORT).show();
+                ToastHelper.show(requireContext(), ToastHelper.Type.DANGER, res.message);
             }
         });
     }
@@ -110,10 +112,10 @@ public class ReportedAccountsFragment extends Fragment implements ReportedAccoun
                 .setPositiveButton("Remove", (d, w) -> {
                     viewModel.deleteAccount(item.id).observe(getViewLifecycleOwner(), res -> {
                         if (res.status == Resource.Status.SUCCESS) {
-                            Toast.makeText(requireContext(), "Removed from personal list", Toast.LENGTH_SHORT).show();
+                            ToastHelper.show(requireContext(), ToastHelper.Type.SAFE, "Removed from personal list");
                             loadAccounts(etSearchSaved.getText() != null ? etSearchSaved.getText().toString().trim() : null);
                         } else if (res.status == Resource.Status.ERROR) {
-                            Toast.makeText(requireContext(), res.message, Toast.LENGTH_SHORT).show();
+                            ToastHelper.show(requireContext(), ToastHelper.Type.DANGER, res.message);
                         }
                     });
                 })

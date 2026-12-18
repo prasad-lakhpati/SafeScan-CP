@@ -1,57 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Midnight Teal: Backgrounds & Surfaces -->
-    <color name="color_background">#0B1117</color>
-    <color name="color_surface">#121A23</color>
-    <color name="color_surface_raised">#1A2430</color>
-    <color name="color_border">#243140</color>
-    <color name="color_divider">#1E2935</color>
+    <!-- Matte Black Dark Aesthetic: Core Surfaces & Text -->
+    <color name="bg_0">#000000</color>
+    <color name="bg_1">#0A0A0D</color>
+    <color name="bg_2">#121217</color>
+    <color name="bg_3">#1B1B22</color>
+    <color name="bg_glass">#D90A0A0D</color>
+    <color name="line">#272730</color>
+    <color name="text_hi">#F5F5F7</color>
+    <color name="text_mid">#9E9EA9</color>
+    <color name="text_low">#63636E</color>
 
-    <!-- Brand -->
-    <color name="color_primary">#14B8A6</color>
-    <color name="color_primary_pressed">#0F9488</color>
-    <color name="color_primary_soft">#1F14B8A6</color>
-    <color name="color_on_primary">#04201C</color>
+    <!-- Refined Monochrome & Muted Semantic Accents (no neon) -->
+    <color name="violet">#8E8E9E</color>
+    <color name="violet_20">#338E8E9E</color>
+    <color name="violet_12">#1F8E8E9E</color>
+    <color name="cyan">#E4E4EA</color>
+    <color name="cyan_12">#1FE4E4EA</color>
+    <color name="mint">#4ADE80</color>
+    <color name="mint_12">#1A4ADE80</color>
+    <color name="amber">#EAB308</color>
+    <color name="amber_12">#1AEAB308</color>
+    <color name="red">#EF4444</color>
+    <color name="red_12">#1AEF4444</color>
+    <color name="magenta">#B91C1C</color>
+    <color name="scrim">#B3000000</color>
 
-    <!-- Text -->
-    <color name="color_text_primary">#E6EDF3</color>
-    <color name="color_text_secondary">#9AA7B4</color>
-    <color name="color_text_disabled">#5B6876</color>
+    <!-- Semantic / Legacy Mappings -->
+    <color name="color_background">@color/bg_0</color>
+    <color name="color_surface">@color/bg_2</color>
+    <color name="color_surface_raised">@color/bg_3</color>
+    <color name="color_border">@color/line</color>
+    <color name="color_divider">@color/line</color>
 
-    <!-- Status (strictly semantic) -->
-    <color name="color_safe">#22C55E</color>
-    <color name="color_safe_bg">#1F22C55E</color>
-    <color name="color_warning">#F59E0B</color>
-    <color name="color_warning_bg">#1FF59E0B</color>
-    <color name="color_danger">#EF4444</color>
-    <color name="color_danger_bg">#1FEF4444</color>
-    <color name="color_neutral">#9AA7B4</color>
-    <color name="color_neutral_bg">#1F9AA7B4</color>
+    <color name="color_primary">@color/cyan</color>
+    <color name="color_primary_pressed">@color/violet</color>
+    <color name="color_primary_soft">@color/cyan_12</color>
+    <color name="color_on_primary">@color/bg_0</color>
 
-    <!-- Camera Overlay Scrim -->
-    <color name="color_scrim">#CC0B1117</color>
+    <color name="color_text_primary">@color/text_hi</color>
+    <color name="color_text_secondary">@color/text_mid</color>
+    <color name="color_text_disabled">@color/text_low</color>
+
+    <color name="color_safe">@color/mint</color>
+    <color name="color_safe_bg">@color/mint_12</color>
+    <color name="color_warning">@color/amber</color>
+    <color name="color_warning_bg">@color/amber_12</color>
+    <color name="color_danger">@color/red</color>
+    <color name="color_danger_bg">@color/red_12</color>
+    <color name="color_neutral">@color/text_mid</color>
+    <color name="color_neutral_bg">#1F9E9EA9</color>
+
+    <color name="color_scrim">@color/scrim</color>
 
     <!-- Legacy Color Aliases -->
-    <color name="purple_accent">@color/color_primary</color>
-    <color name="purple_accent_soft">@color/color_primary_soft</color>
-    <color name="risk_dangerous">@color/color_danger</color>
-    <color name="surface_card">@color/color_surface</color>
-    <color name="border_subtle">@color/color_border</color>
-    <color name="bg_primary">@color/color_background</color>
-    <color name="bg_secondary">@color/color_surface_raised</color>
-    <color name="header_start">@color/color_surface</color>
-    <color name="header_end">@color/color_background</color>
-    <color name="header_border">@color/color_border</color>
-    <color name="text_primary">@color/color_text_primary</color>
-    <color name="text_secondary">@color/color_text_secondary</color>
-    <color name="scrim_dark">@color/color_scrim</color>
-    <color name="on_primary">@color/color_on_primary</color>
-    <color name="text_muted">@color/color_text_disabled</color>
-    <color name="risk_suspicious">@color/color_warning</color>
-    <color name="risk_safe">@color/color_safe</color>
-    <color name="risk_safe_bg">@color/color_safe_bg</color>
-    <color name="risk_suspicious_bg">@color/color_warning_bg</color>
-    <color name="risk_dangerous_bg">@color/color_danger_bg</color>
-    <color name="risk_neutral">@color/color_neutral</color>
+    <color name="purple_accent">@color/cyan</color>
+    <color name="purple_accent_soft">@color/violet_12</color>
+    <color name="risk_dangerous">@color/red</color>
+    <color name="surface_card">@color/bg_2</color>
+    <color name="border_subtle">@color/line</color>
+    <color name="bg_primary">@color/bg_0</color>
+    <color name="bg_secondary">@color/bg_1</color>
+    <color name="header_start">@color/bg_2</color>
+    <color name="header_end">@color/bg_1</color>
+    <color name="header_border">@color/line</color>
+    <color name="text_primary">@color/text_hi</color>
+    <color name="text_secondary">@color/text_mid</color>
+    <color name="scrim_dark">@color/scrim</color>
+    <color name="on_primary">@color/bg_0</color>
+    <color name="text_muted">@color/text_low</color>
+    <color name="risk_suspicious">@color/amber</color>
+    <color name="risk_safe">@color/mint</color>
+    <color name="risk_safe_bg">@color/mint_12</color>
+    <color name="risk_suspicious_bg">@color/amber_12</color>
+    <color name="risk_dangerous_bg">@color/red_12</color>
+    <color name="risk_neutral">@color/text_mid</color>
     <color name="risk_neutral_bg">@color/color_neutral_bg</color>
 </resources>
